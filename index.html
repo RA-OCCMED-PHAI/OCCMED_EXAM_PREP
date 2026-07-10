@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOARD EXAM OCCMED RESIDENT'70</title>
+
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-dark: #093a46;
+      --secondary: #1f7a8c;
+      --accent: #f4a261;
+      --bg: #f4f7f9;
+      --white: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #dbe3e8;
+      --danger: #c0392b;
+      --danger-light: #fde8e7;
+      --success: #1f8a70;
+      --success-light: #e5f6ef;
+      --info-light: #eaf4f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Sarabun", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    header p {
+      margin: 8px 0 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    nav {
+      background: var(--white);
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav button {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    nav button:hover,
+    nav button.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    main {
+      max-width: 1250px;
+      margin: 28px auto;
+      padding: 0 18px 40px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 18px rgba(15, 76, 92, 0.08);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    h3 {
+      color: var(--primary-dark);
+      margin-top: 30px;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      color: var(--muted);
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-header .description {
+      margin-bottom: 0;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th {
+      background: var(--info-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: #fafcfd;
+    }
+
+    .date-cell {
+      white-space: nowrap;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .btn-link,
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-link {
+      background: var(--secondary);
+      color: white;
+    }
+
+    .btn-link:hover {
+      background: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-edit {
+      background: #fff3df;
+      color: #a55a00;
+    }
+
+    .btn-edit:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-delete {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .btn-delete:hover {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--info-light);
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: #d3e9ed;
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .empty-row {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px;
+    }
+
+    .loading-row {
+      text-align: center;
+      color: var(--secondary);
+      padding: 24px;
+    }
+
+    .error-row {
+      text-align: center;
+      color: var(--danger);
+      padding: 24px;
+    }
+
+    .login-box {
+      max-width: 440px;
+      margin: 30px auto;
+    }
+
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel.show {
+      display: block;
+    }
+
+    .login-box.hide {
+      display: none;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    label {
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(31, 122, 140, 0.12);
+    }
+
+    .form-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .notice {
+      display: none;
+      margin: 14px 0;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+    }
+
+    .notice.error {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .notice.success {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .admin-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--info-light);
+      border-radius: 9px;
+      padding: 12px 14px;
+      margin-bottom: 22px;
+      color: var(--primary-dark);
+    }
+
+    dialog {
+      border: none;
+      border-radius: 15px;
+      padding: 0;
+      width: min(640px, calc(100% - 32px));
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
+    }
+
+    dialog::backdrop {
+      background: rgba(8, 36, 44, 0.55);
+    }
+
+    .modal-content {
+      padding: 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.35rem;
+    }
+
+    .close-btn {
+      border: none;
+      background: #eef2f3;
+      color: var(--primary-dark);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 22px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      .card {
+        padding: 18px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+
+      .admin-status {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>BOARD EXAM OCCMED RESIDENT'70</h1>
+    <p>โดยแพทย์ประจำบ้านอาชีวเวชศาสตร์ปีการศึกษา 2567</p>
+  </header>
+
+  <nav>
+    <button class="nav-btn active" data-page="home">HOME</button>
+    <button class="nav-btn" data-page="past-exams">ข้อสอบเก่า</button>
+    <button class="nav-btn" data-page="other-docs">เอกสารอื่น ๆ</button>
+    <button class="nav-btn" data-page="admin">Admin</button>
+  </nav>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>หัวข้อการติว</h2>
+            <p class="description">รวมตารางติว วิดีโอ และเอกสารประกอบการติว</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>วันที่ติว</th>
+                <th>หัวข้อที่จะติว</th>
+                <th>สถาบันที่รับผิดชอบ</th>
+                <th>LINK VIDEO</th>
+                <th>LINK เอกสาร</th>
+              </tr>
+            </thead>
+            <tbody id="homeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="past-exams" class="page">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>ข้อสอบเก่า</h2>
+            <p class="description">รวมข้อสอบเก่าสำหรับใช้ฝึกทำข้อสอบและทบทวนเนื้อหา</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ข้อสอบเก่าปี</th>
+                <th>LINK เอกสาร</th>
+              </tr>
+            </thead>
+            <tbody id="pastExamTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="other-docs" class="page">
+      <div class="card">
+        <div class="section-header">
+          <div>
+            <h2>เอกสารอื่น ๆ</h2>
+            <p class="description">แนวทางปฏิบัติ เอกสารอ้างอิง และสื่อการเรียนรู้เพิ่มเติม</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>เอกสารอื่น ๆ</th>
+                <th>LINK เอกสาร</th>
+              </tr>
+            </thead>
+            <tbody id="otherDocTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="page">
+      <div id="loginBox" class="card login-box">
+        <h2>Admin Login</h2>
+        <p class="description">กรุณาเข้าสู่ระบบเพื่อเพิ่ม แก้ไข หรือลบข้อมูล</p>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="กรอก Username" required />
+          </div>
+
+          <br />
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="กรอก Password" required />
+          </div>
+
+          <div id="loginMessage" class="notice error"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-action btn-primary">เข้าสู่ระบบ</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="adminPanel" class="admin-panel">
+        <div class="card">
+          <div class="admin-status">
+            <strong>เข้าสู่ระบบในฐานะ: Admin</strong>
+            <button id="logoutBtn" class="btn-action btn-secondary">ออกจากระบบ</button>
+          </div>
+
+          <div id="adminMessage" class="notice success"></div>
+
+          <div class="section-header">
+            <div>
+              <h2>จัดการหัวข้อการติว</h2>
+              <p class="description">เพิ่ม แก้ไข หรือลบกำหนดการติวได้จากตารางนี้</p>
+            </div>
+            <button class="btn-action btn-primary" onclick="openHomeModal()">
+              + เพิ่มหัวข้อการติว
+            </button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>วันที่ติว</th>
+                  <th>หัวข้อที่จะติว</th>
+                  <th>สถาบันที่รับผิดชอบ</th>
+                  <th>LINK VIDEO</th>
+                  <th>LINK เอกสาร</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="adminHomeTableBody"></tbody>
+            </table>
+          </div>
+
+          <h3>จัดการข้อสอบเก่า</h3>
+
+          <div class="section-header">
+            <p class="description">เพิ่ม แก้ไข หรือลบลิงก์ข้อสอบเก่า</p>
+            <button class="btn-action btn-primary" onclick="openPastExamModal()">
+              + เพิ่มข้อสอบเก่า
+            </button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ข้อสอบเก่าปี</th>
+                  <th>LINK เอกสาร</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="adminPastExamTableBody"></tbody>
+            </table>
+          </div>
+
+          <h3>จัดการเอกสารอื่น ๆ</h3>
+
+          <div class="section-header">
+            <p class="description">เพิ่ม แก้ไข หรือลบเอกสารเพิ่มเติม</p>
+            <button class="btn-action btn-primary" onclick="openOtherDocModal()">
+              + เพิ่มเอกสาร
+            </button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>เอกสารอื่น ๆ</th>
+                  <th>LINK เอกสาร</th>
+                  <th>จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="adminOtherDocTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="homeModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="homeModalTitle">เพิ่มหัวข้อการติว</h2>
+        <button class="close-btn" type="button" onclick="closeModal('homeModal')">&times;</button>
+      </div>
+
+      <form id="homeForm">
+        <input type="hidden" id="homeEditId" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="tutoringDate">วันที่ติว</label>
+            <input type="date" id="tutoringDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="tutoringInstitution">สถาบันที่รับผิดชอบ</label>
+            <input type="text" id="tutoringInstitution" placeholder="เช่น รพ.จุฬาลงกรณ์" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="tutoringTopic">หัวข้อที่จะติว</label>
+            <input type="text" id="tutoringTopic" placeholder="เช่น Occupational Epidemiology" required />
+          </div>
+
+          <div class="form-group">
+            <label for="tutoringVideo">LINK VIDEO</label>
+            <input type="url" id="tutoringVideo" placeholder="https://... (ไม่บังคับ)" />
+          </div>
+
+          <div class="form-group">
+            <label for="tutoringDocument">LINK เอกสาร</label>
+            <input type="url" id="tutoringDocument" placeholder="https://... (ไม่บังคับ)" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-action btn-primary">บันทึกข้อมูล</button>
+          <button type="button" class="btn-action btn-secondary" onclick="closeModal('homeModal')">
+            ยกเลิก
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="pastExamModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="pastExamModalTitle">เพิ่มข้อสอบเก่า</h2>
+        <button class="close-btn" type="button" onclick="closeModal('pastExamModal')">&times;</button>
+      </div>
+
+      <form id="pastExamForm">
+        <input type="hidden" id="pastExamEditId" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="pastExamYear">ข้อสอบเก่าปี</label>
+            <input type="text" id="pastExamYear" placeholder="เช่น 2569" required />
+          </div>
+
+          <div class="form-group">
+            <label for="pastExamDocument">LINK เอกสาร</label>
+            <input type="url" id="pastExamDocument" placeholder="https://..." required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-action btn-primary">บันทึกข้อมูล</button>
+          <button type="button" class="btn-action btn-secondary" onclick="closeModal('pastExamModal')">
+            ยกเลิก
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="otherDocModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="otherDocModalTitle">เพิ่มเอกสารอื่น ๆ</h2>
+        <button class="close-btn" type="button" onclick="closeModal('otherDocModal')">&times;</button>
+      </div>
+
+      <form id="otherDocForm">
+        <input type="hidden" id="otherDocEditId" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="otherDocTitle">ชื่อเอกสาร</label>
+            <input type="text" id="otherDocTitle" placeholder="เช่น แนวทางการตรวจสุขภาพลูกจ้าง" required />
+          </div>
+
+          <div class="form-group">
+            <label for="otherDocDocument">LINK เอกสาร</label>
+            <input type="url" id="otherDocDocument" placeholder="https://..." required />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-action btn-primary">บันทึกข้อมูล</button>
+          <button type="button" class="btn-action btn-secondary" onclick="closeModal('otherDocModal')">
+            ยกเลิก
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <footer>
+    © 2026 BOARD EXAM OCCMED RESIDENT'70
+  </footer>
+
+  <script>
+    // =====================================================
+    // วาง URL ของ Apps Script Web App ที่ลงท้ายด้วย /exec
+    // =====================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbxYTwEXZSQ_LincbBtkpn2ecBrfARdYXPrUp_Cpgxz7Fcs4M5NwJqrVQWcS2yIvJy7-/exec";
+
+    let homeData = [];
+    let pastExamData = [];
+    let otherDocData = [];
+
+    // เก็บเฉพาะ session ของ login ไม่เก็บข้อมูลตารางไว้ใน browser
+    let adminSession = sessionStorage.getItem("occmedAdminSession") === "true";
+    let adminUsername = sessionStorage.getItem("occmedAdminUsername") || "";
+    let adminPassword = sessionStorage.getItem("occmedAdminPassword") || "";
+
+    function escapeHTML(text) {
+      if (!text) return "";
+
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function createLink(url, text) {
+      if (!url || url.trim() === "") {
+        return `<span style="color:#9ca3af;">ยังไม่มีลิงก์</span>`;
+      }
+
+      return `
+        <a class="btn-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">
+          ${text}
+        </a>
+      `;
+    }
+
+    function formatThaiDate(dateString) {
+      if (!dateString) return "-";
+
+      const date = new Date(dateString + "T00:00:00");
+
+      if (isNaN(date.getTime())) return dateString;
+
+      return new Intl.DateTimeFormat("th-TH", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      }).format(date);
+    }
+
+    function showLoading() {
+      document.getElementById("homeTableBody").innerHTML =
+        `<tr><td colspan="5" class="loading-row">กำลังโหลดข้อมูล...</td></tr>`;
+
+      document.getElementById("pastExamTableBody").innerHTML =
+        `<tr><td colspan="2" class="loading-row">กำลังโหลดข้อมูล...</td></tr>`;
+
+      document.getElementById("otherDocTableBody").innerHTML =
+        `<tr><td colspan="2" class="loading-row">กำลังโหลดข้อมูล...</td></tr>`;
+    }
+
+    async function loadData() {
+      showLoading();
+
+      try {
+        const response = await fetch(`${API_URL}?action=getAll`);
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error(result.message || "ไม่สามารถโหลดข้อมูลได้");
+        }
+
+        homeData = result.data.home || [];
+        pastExamData = result.data.pastExams || [];
+        otherDocData = result.data.otherDocs || [];
+
+        renderAll();
+      } catch (error) {
+        const errorMessage = escapeHTML(error.message);
+
+        document.getElementById("homeTableBody").innerHTML =
+          `<tr><td colspan="5" class="error-row">โหลดข้อมูลไม่สำเร็จ: ${errorMessage}</td></tr>`;
+
+        document.getElementById("pastExamTableBody").innerHTML =
+          `<tr><td colspan="2" class="error-row">โหลดข้อมูลไม่สำเร็จ</td></tr>`;
+
+        document.getElementById("otherDocTableBody").innerHTML =
+          `<tr><td colspan="2" class="error-row">โหลดข้อมูลไม่สำเร็จ</td></tr>`;
+      }
+    }
+
+    async function postAPI(payload) {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+
+      return await response.json();
+    }
+
+    function renderHomeTable() {
+      const tbody = document.getElementById("homeTableBody");
+
+      if (homeData.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-row">ยังไม่มีข้อมูลตารางติว</td></tr>`;
+        return;
+      }
+
+      const sortedData = [...homeData].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+      tbody.innerHTML = sortedData.map(item => `
+        <tr>
+          <td class="date-cell">${formatThaiDate(item.date)}</td>
+          <td>${escapeHTML(item.topic)}</td>
+          <td>${escapeHTML(item.institution)}</td>
+          <td>${createLink(item.video, "ดูวิดีโอ")}</td>
+          <td>${createLink(item.document, "เปิดเอกสาร")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderPastExamTable() {
+      const tbody = document.getElementById("pastExamTableBody");
+
+      if (pastExamData.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="2" class="empty-row">ยังไม่มีข้อมูลข้อสอบเก่า</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = pastExamData.map(item => `
+        <tr>
+          <td>${escapeHTML(item.year)}</td>
+          <td>${createLink(item.document, "เปิดเอกสาร")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderOtherDocTable() {
+      const tbody = document.getElementById("otherDocTableBody");
+
+      if (otherDocData.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="2" class="empty-row">ยังไม่มีเอกสารเพิ่มเติม</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = otherDocData.map(item => `
+        <tr>
+          <td>${escapeHTML(item.title)}</td>
+          <td>${createLink(item.document, "เปิดเอกสาร")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAdminTables() {
+      const adminHome = document.getElementById("adminHomeTableBody");
+      const adminPast = document.getElementById("adminPastExamTableBody");
+      const adminOther = document.getElementById("adminOtherDocTableBody");
+
+      if (homeData.length === 0) {
+        adminHome.innerHTML = `<tr><td colspan="6" class="empty-row">ยังไม่มีข้อมูลตารางติว</td></tr>`;
+      } else {
+        const sortedData = [...homeData].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+        adminHome.innerHTML = sortedData.map(item => `
+          <tr>
+            <td class="date-cell">${formatThaiDate(item.date)}</td>
+            <td>${escapeHTML(item.topic)}</td>
+            <td>${escapeHTML(item.institution)}</td>
+            <td>${createLink(item.video, "ดูวิดีโอ")}</td>
+            <td>${createLink(item.document, "เปิดเอกสาร")}</td>
+            <td>
+              <div class="action-group">
+                <button class="btn-action btn-edit" onclick="editHomeItem('${item.id}')">แก้ไข</button>
+                <button class="btn-action btn-delete" onclick="deleteHomeItem('${item.id}')">ลบ</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      if (pastExamData.length === 0) {
+        adminPast.innerHTML = `<tr><td colspan="3" class="empty-row">ยังไม่มีข้อมูลข้อสอบเก่า</td></tr>`;
+      } else {
+        adminPast.innerHTML = pastExamData.map(item => `
+          <tr>
+            <td>${escapeHTML(item.year)}</td>
+            <td>${createLink(item.document, "เปิดเอกสาร")}</td>
+            <td>
+              <div class="action-group">
+                <button class="btn-action btn-edit" onclick="editPastExamItem('${item.id}')">แก้ไข</button>
+                <button class="btn-action btn-delete" onclick="deletePastExamItem('${item.id}')">ลบ</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      if (otherDocData.length === 0) {
+        adminOther.innerHTML = `<tr><td colspan="3" class="empty-row">ยังไม่มีเอกสารเพิ่มเติม</td></tr>`;
+      } else {
+        adminOther.innerHTML = otherDocData.map(item => `
+          <tr>
+            <td>${escapeHTML(item.title)}</td>
+            <td>${createLink(item.document, "เปิดเอกสาร")}</td>
+            <td>
+              <div class="action-group">
+                <button class="btn-action btn-edit" onclick="editOtherDocItem('${item.id}')">แก้ไข</button>
+                <button class="btn-action btn-delete" onclick="deleteOtherDocItem('${item.id}')">ลบ</button>
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function renderAll() {
+      renderHomeTable();
+      renderPastExamTable();
+      renderOtherDocTable();
+      renderAdminTables();
+    }
+
+    function openModal(modalId) {
+      document.getElementById(modalId).showModal();
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).close();
+    }
+
+    function openHomeModal() {
+      document.getElementById("homeModalTitle").textContent = "เพิ่มหัวข้อการติว";
+      document.getElementById("homeForm").reset();
+      document.getElementById("homeEditId").value = "";
+      openModal("homeModal");
+    }
+
+    function editHomeItem(id) {
+      const item = homeData.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById("homeModalTitle").textContent = "แก้ไขหัวข้อการติว";
+      document.getElementById("homeEditId").value = item.id;
+      document.getElementById("tutoringDate").value = item.date || "";
+      document.getElementById("tutoringTopic").value = item.topic || "";
+      document.getElementById("tutoringInstitution").value = item.institution || "";
+      document.getElementById("tutoringVideo").value = item.video || "";
+      document.getElementById("tutoringDocument").value = item.document || "";
+
+      openModal("homeModal");
+    }
+
+    document.getElementById("homeForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const id = document.getElementById("homeEditId").value;
+
+      const item = {
+        id,
+        date: document.getElementById("tutoringDate").value,
+        topic: document.getElementById("tutoringTopic").value.trim(),
+        institution: document.getElementById("tutoringInstitution").value.trim(),
+        video: document.getElementById("tutoringVideo").value.trim(),
+        document: document.getElementById("tutoringDocument").value.trim()
+      };
+
+      try {
+        const result = await postAPI({
+          action: id ? "updateHome" : "addHome",
+          item,
+          username: adminUsername,
+          password: adminPassword
+        });
+
+        if (!result.success) throw new Error(result.message);
+
+        closeModal("homeModal");
+        showAdminMessage(result.message);
+        await loadData();
+
+      } catch (error) {
+        alert(`บันทึกข้อมูลไม่สำเร็จ: ${error.message}`);
+      }
+    });
+
+    async function deleteHomeItem(id) {
+      const item = homeData.find(x => x.id === id);
+      if (!item) return;
+
+      if (!confirm(`ต้องการลบหัวข้อ "${item.topic}" ใช่หรือไม่?`)) return;
+
+      try {
+        const result = await postAPI({
+          action: "deleteHome",
+          id,
+          username: adminUsername,
+          password: adminPassword
+        });
+
+        if (!result.success) throw new Error(result.message);
+
+        showAdminMessage(result.message);
+        await loadData();
+
+      } catch (error) {
+        alert(`ลบข้อมูลไม่สำเร็จ: ${error.message}`);
+      }
+    }
+
+    function openPastExamModal() {
+      document.getElementById("pastExamModalTitle").textContent = "เพิ่มข้อสอบเก่า";
+      document.getElementById("pastExamForm").reset();
+      document.getElementById("pastExamEditId").value = "";
+      openModal("pastExamModal");
+    }
+
+    function editPastExamItem(id) {
+      const item = pastExamData.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById("pastExamModalTitle").textContent = "แก้ไขข้อสอบเก่า";
+      document.getElementById("pastExamEditId").value = item.id;
+      document.getElementById("pastExamYear").value = item.year || "";
+      document.getElementById("pastExamDocument").value = item.document || "";
+
+      openModal("pastExamModal");
+    }
+
+    document.getElementById("pastExamForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const id = document.getElementById("pastExamEditId").value;
+
+      const item = {
+        id,
+        year: document.getElementById("pastExamYear").value.trim(),
+        document: document.getElementById("pastExamDocument").value.trim()
+      };
+
+      try {
+        const result = await postAPI({
+          action: id ? "updatePastExam" : "addPastExam",
+          item,
+          username: adminUsername,
+          password: adminPassword
+        });
+
+        if (!result.success) throw new Error(result.message);
+
+        closeModal("pastExamModal");
+        showAdminMessage(result.message);
+        await loadData();
+
+      } catch (error) {
+        alert(`บันทึกข้อมูลไม่สำเร็จ: ${error.message}`);
+      }
+    });
+
+    async function deletePastExamItem(id) {
+      const item = pastExamData.find(x => x.id === id);
+      if (!item) return;
+
+      if (!confirm(`ต้องการลบข้อสอบเก่าปี "${item.year}" ใช่หรือไม่?`)) return;
+
+      try {
+        const result = await postAPI({
+          action: "deletePastExam",
+          id,
+          username: adminUsername,
+          password: adminPassword
+        });
+
+        if (!result.success) throw new Error(result.message);
+
+        showAdminMessage(result.message);
+        await loadData();
+
+      } catch (error) {
+        alert(`ลบข้อมูลไม่สำเร็จ: ${error.message}`);
+      }
+    }
+
+    function openOtherDocModal() {
+      document.getElementById("otherDocModalTitle").textContent = "เพิ่มเอกสารอื่น ๆ";
+      document.getElementById("otherDocForm").reset();
+      document.getElementById("otherDocEditId").value = "";
+      openModal("otherDocModal");
+    }
+
+    function editOtherDocItem(id) {
+      const item = otherDocData.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById("otherDocModalTitle").textContent = "แก้ไขเอกสารอื่น ๆ";
+      document.getElementById("otherDocEditId").value = item.id;
+      document.getElementById("otherDocTitle").value = item.title || "";
+      document.getElementById("otherDocDocument").value = item.document || "";
+
+      openModal("otherDocModal");
+    }
+
+    document.getElementById("otherDocForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const id = document.getElementById("otherDocEditId").value;
+
+      const item = {
+        id,
+        title: document.getElementById("otherDocTitle").value.trim(),
+        document: document.getElementById("otherDocDocument").value.trim()
+      };
+
+      try {
+        const result = await postAPI({
+          action: id ? "updateOtherDoc" : "addOtherDoc",
+          item,
+          username: adminUsername,
+          password: adminPassword
+        });
+
+        if (!result.success) throw new Error(result.message);
+
+        closeModal("otherDocModal");
+        showAdminMessage(result.message);
+        await loadData();
+
+      } catch (error) {
+        alert(`บันทึกข้อมูลไม่สำเร็จ: ${error.message}`);
+      }
+    });
+
+    async function deleteOtherDocItem(id) {
+      const item = otherDocData.find(x => x.id === id);
+      if (!item) return;
+
+      if (!confirm(`ต้องการลบเอกสาร "${item.title}" ใช่หรือไม่?`)) return;
+
+      try {
+        const result = await postAPI({
+          action: "deleteOtherDoc",
+          id,
+          username: adminUsername,
+          password: adminPassword
+        });
+
+        if (!result.success) throw new Error(result.message);
+
+        showAdminMessage(result.message);
+        await loadData();
+
+      } catch (error) {
+        alert(`ลบข้อมูลไม่สำเร็จ: ${error.message}`);
+      }
+    }
+
+    function showAdminMessage(message) {
+      const adminMessage = document.getElementById("adminMessage");
+      adminMessage.textContent = message;
+      adminMessage.style.display = "block";
+
+      setTimeout(() => {
+        adminMessage.style.display = "none";
+      }, 2500);
+    }
+
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const pages = document.querySelectorAll(".page");
+
+    navButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const targetPage = button.dataset.page;
+
+        navButtons.forEach(btn => btn.classList.remove("active"));
+        pages.forEach(page => page.classList.remove("active"));
+
+        button.classList.add("active");
+        document.getElementById(targetPage).classList.add("active");
+
+        if (targetPage === "admin") {
+          updateAdminDisplay();
+        }
+      });
+    });
+
+    function updateAdminDisplay() {
+      const loginBox = document.getElementById("loginBox");
+      const adminPanel = document.getElementById("adminPanel");
+
+      if (adminSession) {
+        loginBox.classList.add("hide");
+        adminPanel.classList.add("show");
+        renderAdminTables();
+      } else {
+        loginBox.classList.remove("hide");
+        adminPanel.classList.remove("show");
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const loginMessage = document.getElementById("loginMessage");
+
+      try {
+        const result = await postAPI({
+          action: "login",
+          username,
+          password
+        });
+
+        if (!result.success) {
+          throw new Error(result.message || "Username หรือ Password ไม่ถูกต้อง");
+        }
+
+        adminSession = true;
+        adminUsername = username;
+        adminPassword = password;
+
+        sessionStorage.setItem("occmedAdminSession", "true");
+        sessionStorage.setItem("occmedAdminUsername", username);
+        sessionStorage.setItem("occmedAdminPassword", password);
+
+        loginMessage.style.display = "none";
+        this.reset();
+        updateAdminDisplay();
+
+      } catch (error) {
+        loginMessage.textContent = error.message;
+        loginMessage.style.display = "block";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", function() {
+      adminSession = false;
+      adminUsername = "";
+      adminPassword = "";
+
+      sessionStorage.removeItem("occmedAdminSession");
+      sessionStorage.removeItem("occmedAdminUsername");
+      sessionStorage.removeItem("occmedAdminPassword");
+
+      updateAdminDisplay();
+    });
+
+    loadData();
+    updateAdminDisplay();
+  </script>
+</body>
+</html>
