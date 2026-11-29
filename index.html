@@ -844,7 +844,7 @@
         return;
       }
 
-      const sortedData = [...homeData].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      const sortedData = [...homeData].sort((a, b) => Number(a.id) - Number(b.id));
 
       tbody.innerHTML = sortedData.map(item => `
         <tr>
@@ -897,7 +897,7 @@
       if (homeData.length === 0) {
         adminHome.innerHTML = `<tr><td colspan="6" class="empty-row">ยังไม่มีข้อมูลตารางติว</td></tr>`;
       } else {
-        const sortedData = [...homeData].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+        const sortedData = [...homeData].sort((a, b) => Number(a.id) - Number(b.id));
 
         adminHome.innerHTML = sortedData.map(item => `
           <tr>
